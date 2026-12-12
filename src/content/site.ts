@@ -7,6 +7,7 @@ export const site = {
   description: "Thinker. Craftsman. Scribbler.",
   email: "ibrahimotukoya100@gmail.com",
   enquiryHref: "mailto:ibrahimotukoya100@gmail.com?subject=Project%20enquiry",
+  cvHref: "/Ibrahim-Otukoya-CV.pdf",
   location: "Based in Lagos, Nigeria",
   hero: {
     headline: "Thinker. Craftsman. Scribbler",

@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { DownloadIcon } from "@/components/DownloadIcon";
 
 type NavLink = { label: string; href: string };
 
 /** Phone-only menu: a blue three-bar button that drops the nav links below the bar. */
-export function MobileMenu({ links, enquiry }: { links: NavLink[]; enquiry: NavLink }) {
+export function MobileMenu({ links, enquiry, cv }: { links: NavLink[]; enquiry: NavLink; cv: NavLink }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -50,6 +51,19 @@ export function MobileMenu({ links, enquiry }: { links: NavLink[]; enquiry: NavL
               </Link>
             </li>
           ))}
+          <li>
+            <a
+              href={cv.href}
+              download
+              data-track="Download CV"
+              data-track-where="Mobile menu"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 py-3 hover:text-accent"
+            >
+              {cv.label}
+              <DownloadIcon />
+            </a>
+          </li>
           <li>
             <a href={enquiry.href} data-track="Email" data-track-where="Mobile menu" className="block py-3 text-accent">
               {enquiry.label}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DownloadIcon } from "@/components/DownloadIcon";
 import { Favicon } from "@/components/Favicon";
 import { MobileMenu } from "@/components/MobileMenu";
 import { site } from "@/content/site";
@@ -9,6 +10,7 @@ const links = [
   { label: "Archive", href: "/archive" },
 ];
 const enquiry = { label: "Let’s talk", href: site.enquiryHref };
+const cv = { label: "Download CV", href: site.cvHref };
 
 export function Nav() {
   return (
@@ -24,11 +26,21 @@ export function Nav() {
               {l.label}
             </Link>
           ))}
+          <a
+            href={cv.href}
+            download
+            data-track="Download CV"
+            data-track-where="Nav"
+            className="inline-flex items-center gap-2 border border-accent px-3 py-2 text-accent transition-colors hover:bg-accent hover:text-white"
+          >
+            {cv.label}
+            <DownloadIcon />
+          </a>
           <a href={enquiry.href} data-track="Email" data-track-where="Nav" className="text-accent hover:underline">
             {enquiry.label}
           </a>
         </div>
-        <MobileMenu links={links} enquiry={enquiry} />
+        <MobileMenu links={links} enquiry={enquiry} cv={cv} />
       </nav>
     </header>
   );
